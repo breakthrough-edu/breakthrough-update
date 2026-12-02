@@ -2,7 +2,7 @@
 
 Check every skill I installed from Breakthrough, and bring it up to date with me.
 
-Scope: the skills on this machine whose source is the GitHub owner `breakthrough-edu`. Nothing else. Not skills from anyone else, not anything I have not installed, and not code I wrote myself by following a Breakthrough guide (a chat bot, for example). Talk to me in the language I use. Work through the steps in order, and stop wherever a step says stop.
+Scope: the skills on this machine whose source is the GitHub owner `breakthrough-edu`. Nothing else. Not skills from anyone else, not anything I have not installed, and not code I wrote myself by following a Breakthrough guide (a chat bot, for example). Programs those skills installed to run in the background (a Pipe, a bot, a scheduled backup) are looked at in step 5 and never changed by this prompt. Talk to me in the language I use. Work through the steps in order, and stop wherever a step says stop.
 
 ## 1. Look, and change nothing
 
@@ -51,6 +51,15 @@ Only if `my-second-brain` is installed and was not left alone. If I said no to u
   * A companion skill that is not there at all: on my yes, install it the way the updated skill's own setup step for companion skills says, and the same way the others on this machine are installed (linked if they are links, copied if they are copies).
   * Anything else that is not installed: do not install it. Tell me what to say when I want it; the updated `SKILL.md` names the words for each one.
   * Where a step says to stop and report, stop and report. Do not find a way around it.
+
+## 5. Programs my skills run in the background
+
+Some Breakthrough skills install programs that run on their own (a Pipe, a bot, a scheduled job), each from its own copy of the code. Updating the skill does not touch those copies. This step only looks.
+
+* For every Breakthrough skill in the first table other than `my-second-brain` that is not left alone (updated just now or already current), read its `~/.claude/skills/<name>/SKILL.md` again, from disk. If it has a section whose heading is exactly "After an update", run the one check that section names, and nothing else. A skill without that section: say nothing about it.
+* Run only a check that reads. If what that section names would install, apply, restart, start or write anything, do not run it; tell me what it says instead.
+* Show me a third table, one row per program the check lists: what it is, the skill it belongs to, and whether it runs the current code or older code (with the files that differ, in a few words). Under it, the words that update them, said by me in a new session: "apply the new version to my machines" (or the same words in my language). Do not apply anything here, even if I ask: a new session loads the updated skill properly, and some programs need me at the computer.
+* One line under that table: a company computer is not on it; it is updated separately, with `./maint apply-update` in its maintenance folder.
 
 ## For the whole job
 
